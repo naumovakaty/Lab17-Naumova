@@ -1,59 +1,99 @@
-﻿Сумма: 350 Console.WriteLine($"Сумма: {GetSum(scores)}");
-Минимум: 40 Console.WriteLine($"Минимум: {GetMin(scores)}");
-Максимум: 90 Console.WriteLine($"Максимум: {GetMax(scores)}");
-Количество 50+: 4 Console.WriteLine($"Количество: {count 50 Plus(scores)}");
-Первый индекс 80: 1 Console.WriteLine($"Первый индекс: {GetFirstIndex(scores, 80)}");
-
-
+﻿int[] numbers = { 60, 80, 40, 80, 90 };
 // Вычисление суммы
-static int GetSum(int[] array)
+int SumArray(int[] numbers)
 {
     int sum = 0;
-    for (int i = 0; i < array.Length; i++)
+    foreach (int number in numbers)
     {
-        sum += array[i];
+        sum += number;
     }
     return sum;
 }
-
-// Минимальный
-static int GetMin(int[] array)
+Console.WriteLine(SumArray(numbers));
+Console.WriteLine();
+int SunArray(int[] numbers)
 {
-    int min = array[0];
-    for (int i = 1; i < array.Length; i++)
+    int sum = 0; //было numbers[0]
+    foreach (int number in numbers)
     {
-        if (array[i] < min)
-        {
-            min = array[i];
-        }
+        sum += number;
     }
-    return min;
+    return sum;
 }
-
-// Максимум
-static int GetMax(int[] array)
-{
-    int max = array[0];
-    for (int i = 1; i < array.Length; i++)
-    {
-        if (array[i] > max)
-        {
-            max = array[i];
-        }
-    }
-    return max;
-}
-
-// Подсчёт количества
-static int Count50Plus(int[] array)
+Console.WriteLine(SumArray(new int[] { 5, -2, 7 }));
+Console.WriteLine();
+//Подсчет элементов
+int CountAtLeast(int[] numbers, int limit)
 {
     int count = 0;
-    for (int i = 0; i < array.Length; i++)
+    foreach (int number in numbers)
     {
-        if (array[i] >= 50)
+        if (number >= limit)
         {
-            count++;
+            count++; 
         }
     }
     return count;
 }
+Console.WriteLine(CountAtLeast(numbers, 50));
+Console.WriteLine();
+//Найдите ошибку
+int CountAtLeast1(int[] numbers, int limit)
+ {
+    int count = 0;
+    foreach (int number in numbers)
+    {
+        if (number >= limit)
+        {
+            count++; //было +=number
+        }
+    }
+    return count;
+}
+Console.WriteLine(CountAtLeast1(new int[] {40, 50, 80}, 50));
+Console.WriteLine();
+
+// Минимальный
+int FindMin(int[] numbers)
+{
+    int min = numbers[0];
+    for (int i = 1; i < numbers.Length; i++)
+    {
+        if (numbers[i] < min)
+        {
+            min = numbers[i];
+        }
+    }
+    return min;
+}
+Console.WriteLine(FindMin(new int[] { 12, 4, 9 }));
+// Максимум
+int FindMax(int[] numbers)
+{
+    int max = numbers[0];
+    for (int i = 1; i < numbers.Length; i++)
+    {
+        if (numbers[i] > max)
+        {
+            max = numbers[i];
+        }
+    }
+    return max;
+}
+Console.WriteLine(FindMax(numbers));
+Console.WriteLine();
+
+// Подсчёт количества
+int FindIndex(int[] numbers, int target)
+{
+    for (int i = 0; i < numbers.Length; i++)
+    {
+        if (numbers[i] == target)
+        {
+            return i;
+        }
+    }
+    return -1;
+}
+Console.WriteLine(FindIndex(numbers, 80));
+Console.WriteLine(FindIndex(numbers, 100));
