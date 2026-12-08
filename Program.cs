@@ -85,3 +85,13 @@ int FindIndex(int[] numbers, int target)
     }
     return -1;
 }
+
+Console.WriteLine();
+int[] values = { 1, 2 };
+Console.WriteLine(CalculateAverage(values));
+double CalculateAverage(int[] numbers)
+{
+    int sum = SumArray(numbers);
+    double average = (double)sum / numbers.Length;
+    return average;
+}
